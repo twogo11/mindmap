@@ -60,5 +60,19 @@ function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');se
 $('#print').onclick=()=>{$('#printContent').innerHTML=`<h1>Стратегийн удирдлага</h1><p>СЭЗИС · MGM121 · Сэдэв 4</p><p>Лекцийн агуулгыг системчилсэн сургалтын хөтөч. “Сургалтын жишээ” гэж тэмдэглэсэн хэсгүүд нь нэмэлт тайлбар. Хуудасны заалт нь эх PDF-ийн дараалал.</p>${groups.map(g=>`<h2>${g.title}</h2><p>${groupIntro[g.id]}</p>${g.items.map(id=>{const t=topics[id];return `<article><h3>${t.title}</h3><small>${t.en} · PDF хуудас ${t.pages.join(', ')}</small><p>${t.body}</p><ul>${t.points.map(p=>`<li>${p}</li>`).join('')}</ul><p class="print-example"><b>${t.sourceExample?'Лекцийн жишээ':'Сургалтын жишээ'}:</b> ${t.example}</p><p><b>Бодоод үзээрэй:</b> ${t.question}</p></article>`}).join('')}`).join('')}`;$('#exportMenu').hidden=true;window.print()};
 $('#png').onclick=()=>{const c=document.createElement('canvas');c.width=3160;c.height=2520;const ctx=c.getContext('2d');ctx.scale(2,2);const light=storedTheme==='light';ctx.fillStyle=light?'#f1f4fa':'#080b12';ctx.fillRect(0,0,1580,1260);ctx.font='600 24px Segoe UI';ctx.fillStyle=light?'#16223a':'#eef2fa';ctx.fillText('TWOGO / MGM121 · Стратегийн удирдлага · Сэдэв 4',45,44);$$('.branch-line').forEach(p=>{ctx.strokeStyle=p.getAttribute('stroke');ctx.lineWidth=3;ctx.globalAlpha=.5;ctx.stroke(new Path2D(p.getAttribute('d')))});ctx.globalAlpha=1;ctx.fillStyle='#152647';ctx.beginPath();ctx.roundRect(585,510,370,190,30);ctx.fill();ctx.fillStyle='#eef2fa';ctx.textAlign='center';ctx.font='600 34px Segoe UI';ctx.fillText('Стратегийн',770,586);ctx.fillText('удирдлага',770,632);ctx.font='13px Segoe UI';ctx.fillText('STRATEGIC MANAGEMENT',770,668);ctx.textAlign='left';groups.forEach((g,i)=>{const col=light?lightColors[i]:g.color;ctx.fillStyle=col;ctx.font='600 24px Segoe UI';const titleLines=wrap(ctx,g.title,g.w-20);titleLines.forEach((line,n)=>ctx.fillText(line,g.x,g.y+25+n*29));let yy=g.y+titleLines.length*29+20;ctx.font='17px Segoe UI';g.items.forEach(id=>{const lines=wrap(ctx,topics[id].title,g.w-35);ctx.fillStyle=light?'#e0e6f1':'#151c29';ctx.beginPath();ctx.roundRect(g.x,yy,g.w-20,lines.length*23+14,9);ctx.fill();ctx.fillStyle=light?'#16223a':'#eef2fa';lines.forEach((line,n)=>ctx.fillText(line,g.x+12,yy+23+n*23));yy+=lines.length*23+21})});ctx.fillStyle=light?'#52617a':'#a0aec3';ctx.font='14px Segoe UI';ctx.fillText('Эх сурвалж: СЭЗИС · Стратегийн удирдлага · 26 хуудаст лекц',45,1240);c.toBlob(b=>{if(!b){toast('Зураг үүсгэж чадсангүй. Дахин оролдоно уу.');return}const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download='MGM121-strategy-map.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('PNG зураг хадгалахад бэлэн боллоо.')},'image/png');$('#exportMenu').hidden=true};
 function wrap(ctx,text,max){let lines=[],line='';for(const word of text.split(' ')){let test=line?line+' '+word:word;if(ctx.measureText(test).width>max&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
-renderMap();showDetail('basics',false);fit();
+$('#copyTopicLink').onclick=async()=>{
+ const url=new URL(location.href);
+ url.searchParams.set('topic',selected);
+ try{
+  await navigator.clipboard.writeText(url.href);
+  toast('Сэдвийн холбоос хуулагдлаа.');
+ }catch{
+  window.prompt('Сэдвийн холбоосыг хуулна уу.',url.href);
+ }
+};
+const linkedTopic=new URL(location.href).searchParams.get('topic');
+const hasLinkedTopic=Boolean(groupFor(linkedTopic));
+renderMap();
+showDetail(hasLinkedTopic?linkedTopic:'basics',hasLinkedTopic);
+fit();
 

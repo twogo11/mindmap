@@ -1,0 +1,50 @@
+[hidden]{display:none!important}
+.course-app .workspace{display:block;min-height:0}
+.course-app .map-pane{height:100%}
+.course-app .map-heading{display:block}
+.course-app .map-meta{left:30px;right:20px;top:105px;gap:12px;justify-content:flex-start;flex-wrap:wrap}
+.course-app #canvas{top:132px;bottom:69px;overflow:auto;touch-action:pan-x pan-y;overscroll-behavior:contain}
+.course-app #canvas:focus-visible{outline-offset:-3px}
+.course-app #mapSizer{position:relative;overflow:hidden}
+.course-app #world,.course-app #connections{width:var(--map-width);height:var(--map-height)}
+.course-app #canvas{background:var(--bg);background-image:radial-gradient(circle,var(--dots) 1px,transparent 1.5px);background-size:22px 22px;user-select:none;-webkit-user-select:none;cursor:grab}
+ .course-app #centerNode{width:344px;height:145px;gap:5px;border:3px solid var(--accent);border-radius:54px 38px 52px 40px;background:var(--surface);color:var(--text);box-shadow:0 8px 22px #0002}
+ .course-app #centerNode strong{font-size:43px;letter-spacing:-.045em;line-height:1.05}
+ .course-app #centerNode>span:last-child{color:var(--accent);font-size:19px;letter-spacing:.03em}
+ .map-node{position:absolute;display:flex;align-items:center;justify-content:center;margin:0;padding:4px 10px;border:1px solid var(--c);border-radius:12px;background:color-mix(in srgb,var(--panel) 93%,var(--c));color:var(--text);text-align:center;font-size:16px;line-height:1.15}
+ .map-group{border-width:2px;color:var(--c);font-size:19px;font-weight:700}
+ .map-lecture{gap:8px;border-width:2px;font-size:17px;font-weight:700}
+ .map-lecture span{display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:50%;background:var(--c);color:var(--bg);font-size:13px}
+ .map-concept{font-weight:600}
+ .map-concept[aria-pressed=true],.map-node:is(button):hover{color:var(--c);background:var(--surface)}
+ .map-subtopic{font-size:14px}
+ .course-app #canvas.dragging,.course-app #canvas.dragging button{cursor:grabbing}
+ .map-column.dim,.map-branch.dim{opacity:.32}
+ .map-branch{fill:none;stroke-width:2.5;stroke-linecap:round;opacity:.87}
+ .map-branch.lecture{stroke-width:5}
+ .map-branch.main{stroke-width:13;opacity:.95}
+.course-app .detail-pane{display:none;position:fixed;top:82px;right:0;bottom:0;width:min(420px,94vw);z-index:15;padding:0 25px 35px;box-shadow:-14px 0 42px #0005}
+.course-app .detail-pane.open,.course-app .detail-top button{display:block}
+.course-app .course-search-button,.course-app #present,.course-app #theme{font-size:13px}
+.course-app .detail-footer{line-height:1.6}
+.course-app #presentation{z-index:16}
+.course-app #stepLabel{font-variant-numeric:tabular-nums}
+.concept-buttons button[aria-pressed=true]{outline:1px solid var(--c)}
+.concept-detail{border-top:1px solid var(--line);margin-top:22px}
+.concept-detail li ul{margin-top:5px}
+.detail-pane .course-source-note{font-size:12px;margin-top:12px}
+@media(max-height:740px) and (min-width:761px){
+ .course-app .map-meta{top:58px}
+ .course-app #canvas{top:84px}
+}
+@media(max-width:760px){
+ .course-app .topbar{gap:4px;padding-inline:10px}
+ .course-app .brand{gap:6px}
+ .course-app .brand-sub,.course-app .map-heading p{display:none}
+ .course-app .header-actions button{padding:7px 5px}
+ .course-app .map-meta{left:20px;top:75px;gap:3px 12px}
+ .course-app #canvas{top:116px;bottom:68px}
+ .course-app .detail-pane{top:70px}
+ .course-app.presenting .detail-pane{top:auto;bottom:72px;width:100%;max-height:43dvh;padding-bottom:15px}
+}
+@media print{.course-app .workspace{display:none!important}}

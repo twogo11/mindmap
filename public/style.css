@@ -25,3 +25,4 @@
  body.presenting .detail-pane{padding-bottom:110px}
  body.presenting #presentation{position:fixed;z-index:20;left:auto;right:8px;bottom:16px;transform:none;max-width:calc(100vw - 16px);white-space:normal}
 }
+#copyTopicLink{display:block;margin:-12px 0 20px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;color:var(--accent);font-size:13px}
